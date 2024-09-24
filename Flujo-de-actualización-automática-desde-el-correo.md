@@ -8,6 +8,35 @@ Para este caso, lo que he hecho es que si recibo cualquier correo que incluya pa
 ## Creando el Flujo.
 Ya que hemos creado la regla, ahora debemos de elaborar el flujo, nuestro trigger, o activador será **_When a new email arrives (V3)_** en la carpeta Oficios 
 ![image](https://github.com/user-attachments/assets/78b3957b-d96b-42a3-b664-c87281e70047)
-
+Después vamos a inicializar una variable a la que llamaremos cantidadEncontrada tipo entero y la asignaremos en 0.
+después vamos a hacer un condicional donde agregaremos todas las palabras claves que queremos que hagan que nuestro flujo se active:
+![image](https://github.com/user-attachments/assets/f655311d-d06c-45e9-a4fc-dbfbbc42093b)
+Haremos un Compose con la siguiente fórmula:
+`if(
+    greaterOrEquals(indexOf(triggerOutputs()?['body/subject'], 'RDC-PCCG'), 0),
+    substring(
+        triggerOutputs()?['body/subject'],
+        indexOf(triggerOutputs()?['body/subject'], 'RDC-PCCG'),
+        17
+    ),
+    if(
+        greaterOrEquals(indexOf(triggerOutputs()?['body/subject'], 'AH-CCG'), 0),
+        substring(
+            triggerOutputs()?['body/subject'],
+            indexOf(triggerOutputs()?['body/subject'], 'AH-CCG'),
+            15
+        ),
+        if(
+            greaterOrEquals(indexOf(triggerOutputs()?['body/subject'], 'DOIH-CCG'), 0),
+            substring(
+                triggerOutputs()?['body/subject'],
+                indexOf(triggerOutputs()?['body/subject'], 'DOIH-CCG'),
+                17
+            ),
+            ''
+        )
+    )
+)
+`
 
 
