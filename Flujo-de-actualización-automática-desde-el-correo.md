@@ -38,5 +38,25 @@ Haremos un Compose con la siguiente fórmula:
     )
 )
 `
+Este código busca en el asunto del correo una de las tres cadenas ('RDC-PCCG', 'AH-CCG', 'DOIH-CCG') y extrae un número fijo de caracteres a partir de su posición. Si no encuentra ninguna de esas palabras, devuelve una cadena vacía.
+Función principal (if): Evalúa tres condiciones secuenciales para ver si alguna de las siguientes palabras claves está presente en el asunto del correo:
+
+'RDC-PCCG'
+'AH-CCG'
+'DOIH-CCG'
+Primera condición (greaterOrEquals(indexOf(...), 0)):
+
+Verifica si 'RDC-PCCG' está en el asunto del correo. Si está presente (el índice es mayor o igual a 0), extrae 17 caracteres a partir de la posición donde se encuentra 'RDC-PCCG'.
+Segunda condición (anidada):
+
+Si no se encuentra 'RDC-PCCG', verifica si 'AH-CCG' está en el asunto. Si lo está, extrae 15 caracteres a partir de la posición de 'AH-CCG'.
+Tercera condición (anidada):
+
+Si no se encuentran las dos anteriores, verifica si 'DOIH-CCG' está en el asunto. Si lo está, extrae 17 caracteres desde su posición.
+Retorno por defecto:
+
+Si ninguna de las palabras clave está presente, devuelve una cadena vacía ('').
+
+
 
 
